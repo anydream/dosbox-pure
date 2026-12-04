@@ -2564,7 +2564,7 @@ static void init_dosbox_parse_drives()
 				if (size < 163840 || ((size % 512) && (size % 2352))) isFS = false; // validate generic image (disk or cd)
 				else if (size < 2949120) // validate floppy images
 				{
-					for (Bit32u i = 0, dgsz;; i++) if ((dgsz = DiskGeometryList[i].ksize * 1024) == size || dgsz + 1024 == size) goto img_is_fs;
+					for (Bit32u i = 0, dgsz = 1; dgsz; i++) if ((dgsz = DiskGeometryList[i].ksize * 1024) == size || dgsz + 1024 == size) goto img_is_fs;
 					isFS = false;
 					img_is_fs:;
 				}
