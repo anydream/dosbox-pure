@@ -26,6 +26,9 @@
 
 #include <string.h>
 
+//DBP: Added include for new with arguments to please modern compilers
+#include <new>
+
 #define PAGES_IN_BLOCK	((1024*1024)/MEM_PAGE_SIZE)
 #ifndef C_DBP_LIBRETRO
 #define SAFE_MEMORY	32
